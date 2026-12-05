@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Nilesh Workday — 100 Trade Journal</title>
+<style>
+:root{--bg:#0b1020;--panel:#121a2d;--panel2:#18233a;--line:#263550;--text:#edf3ff;--muted:#94a3b8;--green:#22c55e;--red:#ef4444;--blue:#60a5fa;--amber:#f59e0b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0%,#172747 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,Segoe UI,Arial,sans-serif}
+.wrap{max-width:1180px;margin:auto;padding:28px 18px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:22px}.brand h1{font-size:clamp(25px,4vw,36px);margin:0;letter-spacing:-1px}.brand p{margin:4px 0 0;color:var(--muted)}.pill{border:1px solid #245b40;color:#86efac;background:#123323;padding:7px 12px;border-radius:99px;font-size:12px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:18px}.card,.panel{background:linear-gradient(145deg,var(--panel),#10182a);border:1px solid var(--line);border-radius:16px;padding:17px;box-shadow:0 12px 30px #0002}.stat small{color:var(--muted);display:block}.stat strong{font-size:27px;display:block;margin-top:5px;letter-spacing:-.7px}.positive{color:var(--green)}.negative{color:var(--red)}.layout{display:grid;grid-template-columns: minmax(320px, .92fr) minmax(0,1.45fr);gap:16px}.panel h2{font-size:18px;margin:0 0 15px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.field{display:flex;flex-direction:column;gap:5px}.field.full{grid-column:1/-1}label{font-size:12px;color:#b6c4d9;font-weight:650}input,select,textarea{width:100%;background:#0b1324;border:1px solid #30415f;border-radius:9px;color:var(--text);padding:11px 12px;font:inherit;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #60a5fa20}textarea{resize:vertical;min-height:82px}.hint{color:var(--muted);font-size:11px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.btn{border:0;border-radius:9px;padding:10px 14px;font-weight:750;cursor:pointer;background:var(--blue);color:#081225}.btn.secondary{background:#263650;color:var(--text);border:1px solid #3a4b68}.btn.danger{background:#421d29;color:#fecaca;border:1px solid #713040}.btn:disabled{opacity:.45;cursor:not-allowed}.notice{margin-top:12px;padding:10px 12px;border-radius:9px;background:#1b2a43;color:#c7d7ef;font-size:12px}.notice.good{background:#123323;color:#a7f3c1}.notice.bad{background:#3a1c25;color:#fecaca}.progress{height:9px;background:#26344c;border-radius:20px;overflow:hidden;margin:9px 0 5px}.progress span{height:100%;display:block;background:linear-gradient(90deg,#16a34a,#86efac);width:0}.tablehead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.filters{display:flex;gap:8px;align-items:center}.filters select{width:auto;min-width:115px;padding:8px}.tablewrap{overflow:auto;margin-top:12px}table{border-collapse:collapse;width:100%;min-width:760px}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--line);font-size:12px;white-space:nowrap}th{color:var(--muted);font-weight:700;background:#111a2b;position:sticky;top:0}td.notes{white-space:normal;min-width:150px;max-width:230px}.tag{padding:4px 8px;border-radius:30px;font-size:11px;font-weight:750}.win{background:#123b2a;color:#86efac}.loss{background:#421e29;color:#fca5a5}.be{background:#29354b;color:#cbd5e1}.empty{text-align:center;color:var(--muted);padding:35px 10px}.smallbtn{border:1px solid #3a4b68;background:#1b2940;color:#dbeafe;padding:5px 8px;border-radius:7px;cursor:pointer}.foot{color:var(--muted);font-size:11px;margin-top:16px}.hidden{display:none!important}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}}@media(max-width:430px){.wrap{padding:20px 12px 40px}.grid{gap:8px}.card{padding:13px}.stat strong{font-size:22px}.formgrid{gap:9px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><div class="brand"><h1>Nilesh Workday</h1><p>100 Trades Challenge · Personal Trading Journal</p></div><span class="pill">● JOURNAL ACTIVE</span></header>
+  <section class="grid">
+    <div class="card stat"><small>Starting Balance</small><strong id="starting">$1,000.00</strong></div>
+    <div class="card stat"><small>Current Balance*</small><strong id="balance">$1,000.00</strong></div>
+    <div class="card stat"><small>Net P&amp;L</small><strong id="pnl">$0.00</strong></div>
+    <div class="card stat"><small>Win Rate</small><strong id="winrate">0%</strong></div>
+  </section>
+  <section class="card" style="margin-bottom:16px">
+    <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><strong>100 Trade Progress</strong><span id="progressText" class="hint">0 / 100 trades</span></div>
+    <div class="progress"><span id="progressBar"></span></div><div class="hint" id="record">0 wins · 0 losses · 0 breakeven</div>
+  </section>
+  <main class="layout">
+    <section class="panel">
+      <h2 id="formTitle">＋ Add Daily Trade</h2>
+      <form id="tradeForm">
+        <div class="formgrid">
+          <div class="field"><label for="date">TRADE DATE</label><input id="date" type="date" required /></div>
+          <div class="field"><label for="pair">TRADING PAIR</label><select id="pair"><option>XAUUSD</option><option>BTCUSD</option><option>EURUSD</option><option>GBPUSD</option><option>NAS100</option><option>US30</option><option>Other</option></select></div>
+          <div class="field"><label for="direction">DIRECTION</label><select id="direction"><option>BUY</option><option>SELL</option></select></div>
+          <div class="field"><label for="lot">LOT SIZE</label><input id="lot" type="number" min="0.00001" step="any" placeholder="0.02" required /></div>
+          <div class="field"><label for="entry">ENTRY PRICE</label><input id="entry" type="number" step="any" placeholder="e.g. 4200.50" required /></div>
+          <div class="field"><label for="sl">STOP LOSS PRICE</label><input id="sl" type="number" step="any" placeholder="SL price" required /></div>
+          <div class="field"><label for="tp">TAKE PROFIT PRICE</label><input id="tp" type="number" step="any" placeholder="TP price" required /></div>
+          <div class="field"><label for="result">TRADE RESULT</label><select id="result"><option>Win</option><option>Loss</option><option>Breakeven</option></select></div>
+          <div class="field"><label for="pnlInput">ACTUAL P&amp;L ($)</label><input id="pnlInput" type="number" step="0.01" placeholder="Enter broker P&amp;L" /></div>
+          <div class="field"><label for="fees">FEES / COMMISSION ($)</label><input id="fees" type="number" step="0.01" value="0" /></div>
+          <div class="field full"><label for="notes">TRADE NOTES / REASON FOR ENTRY</label><textarea id="notes" placeholder="Example: Liquidity sweep + rejection wick + engulfing confirmation..."></textarea></div>
+        </div>
+        <div id="rrNotice" class="notice">Enter entry, SL and TP to check the 1:2 risk/reward ratio.</div>
+        <div class="hint" style="margin-top:8px">Risk:Reward target is 1:2. P&amp;L is entered from your broker statement; lot size alone cannot determine exact dollar P&amp;L without the instrument contract specification.</div>
+        <div class="actions"><button class="btn" type="submit" id="saveBtn">Save Trade</button><button class="btn secondary" type="button" id="cancelEdit" style="display:none">Cancel Edit</button><button class="btn secondary" type="reset" id="clearBtn">Clear Form</button></div>
+      </form>
+    </section>
+    <section class="panel">
+      <div class="tablehead"><h2 style="margin:0">Trade History</h2><div class="filters"><select id="filter"><option value="All">All results</option><option>Win</option><option>Loss</option><option>Breakeven</option></select><span class="hint" id="shown">0 entries</span></div></div>
+      <div class="actions" style="margin-top:12px"><button class="btn secondary" id="exportBtn" type="button">Export JSON</button><button class="btn secondary" id="importBtn" type="button">Import JSON</button><input id="importFile" type="file" accept=".json,application/json" class="hidden" /><button class="btn danger" id="clearAllBtn" type="button">Clear All</button></div>
+      <div class="tablewrap"><table><thead><tr><th>#</th><th>Date</th><th>Pair</th><th>Side</th><th>Lot</th><th>Entry / SL / TP</th><th>R:R</th><th>Result</th><th>Net P&amp;L</th><th>Notes</th><th>Action</th></tr></thead><tbody id="tradeRows"></tbody></table><div id="empty" class="empty">No trades yet. Add your first trade using the form.</div></div>
+      <p class="foot">*Current balance = starting balance + recorded net P&amp;L. Data is stored as JSON in this browser's local storage. Export JSON regularly for backup. This is a journal, not a broker connection.</p>
+    </section>
+  </main>
+</div>
+<script>
+const STORAGE_KEY='nileshWorkdayTradesV1';
+const STARTING_BALANCE=1000;
+let trades=loadTrades(); let editingId=null;
+const $=id=>document.getElementById(id);
+function loadTrades(){try{const v=JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]');return Array.isArray(v)?v:[]}catch{return []}}
+function persist(){localStorage.setItem(STORAGE_KEY,JSON.stringify(trades,null,2));render()}
+function money(n){return (n<0?'-$':'$')+Math.abs(Number(n)||0).toFixed(2)}
+function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function ratio(t){const risk=Math.abs(t.entry-t.sl),reward=Math.abs(t.tp-t.entry);return risk>0?reward/risk:0}
+function validDirection(t){return t.direction==='BUY'?(t.sl<t.entry&&t.tp>t.entry):(t.sl>t.entry&&t.tp<t.entry)}
+function render(){const wins=trades.filter(t=>t.result==='Win').length,losses=trades.filter(t=>t.result==='Loss').length,be=trades.filter(t=>t.result==='Breakeven').length;const net=trades.reduce((s,t)=>s+(Number(t.pnl)||0)-(Number(t.fees)||0),0);const balance=STARTING_BALANCE+net;
+$('balance').textContent=money(balance);$('pnl').textContent=money(net);$('pnl').className=net>=0?'positive':'negative';$('winrate').textContent=(trades.length?(wins/trades.length*100):0).toFixed(1)+'%';$('progressText').textContent=trades.length+' / 100 trades';$('progressBar').style.width=Math.min(trades.length,100)+'%';$('record').textContent=`${wins} wins · ${losses} losses · ${be} breakeven`;
+const filter=$('filter').value;const list=trades.filter(t=>filter==='All'||t.result===filter).slice().reverse();$('shown').textContent=list.length+' entries';$('empty').style.display=list.length?'none':'block';$('tradeRows').innerHTML=list.map(t=>{const rr=ratio(t);const netTrade=(Number(t.pnl)||0)-(Number(t.fees)||0);return `<tr><td>${t.tradeNumber}</td><td>${escapeHtml(t.date)}</td><td>${escapeHtml(t.pair)}</td><td>${t.direction}</td><td>${t.lot}</td><td>${t.entry} / ${t.sl} / ${t.tp}</td><td>${rr.toFixed(2)}:1</td><td><span class="tag ${t.result==='Win'?'win':t.result==='Loss'?'loss':'be'}">${t.result}</span></td><td class="${netTrade>=0?'positive':'negative'}">${money(netTrade)}</td><td class="notes">${escapeHtml(t.notes)}</td><td><button class="smallbtn" onclick="editTrade('${t.id}')">Edit</button> <button class="smallbtn" onclick="deleteTrade('${t.id}')">×</button></td></tr>`}).join('')}
+function checkRR(){const entry=Number($('entry').value),sl=Number($('sl').value),tp=Number($('tp').value),direction=$('direction').value;const n=$('rrNotice');if(!entry||!sl||!tp){n.className='notice';n.textContent='Enter entry, SL and TP to check the 1:2 risk/reward ratio.';return false}const risk=Math.abs(entry-sl),reward=Math.abs(tp-entry),rr=reward/risk;const directionOk=direction==='BUY'?(sl<entry&&tp>entry):(sl>entry&&tp<entry);const ok=directionOk&&Math.abs(rr-2)<0.03;n.className='notice '+(ok?'good':'bad');n.textContent=`Risk distance: ${risk.toFixed(5)} · Reward distance: ${reward.toFixed(5)} · R:R ${rr.toFixed(2)}:1 — ${ok?'Valid 1:2 setup':'Not 1:2. Check direction, SL and TP.'}`;return ok}
+['entry','sl','tp','direction'].forEach(id=>$(id).addEventListener('input',checkRR));
+$('tradeForm').addEventListener('submit',e=>{e.preventDefault();const t={id:editingId||crypto.randomUUID(),tradeNumber:editingId?trades.find(x=>x.id===editingId).tradeNumber:trades.length+1,date:$('date').value,pair:$('pair').value,direction:$('direction').value,lot:Number($('lot').value),entry:Number($('entry').value),sl:Number($('sl').value),tp:Number($('tp').value),result:$('result').value,pnl:Number($('pnlInput').value||0),fees:Number($('fees').value||0),notes:$('notes').value.trim(),riskReward:'1:2',createdAt:new Date().toISOString()};if(!validDirection(t)){alert('SL/TP are on the wrong side for this trade direction.');return}if(Math.abs(ratio(t)-2)>=0.03){alert('Please set Take Profit at approximately twice the Stop Loss distance (1:2 R:R).');return}if(editingId){trades=trades.map(x=>x.id===editingId?t:x)}else{if(trades.length>=100&&!confirm('You have entered 100+ trades. Add another anyway?'))return;trades.push(t)}editingId=null;persist();$('tradeForm').reset();$('date').value=new Date().toISOString().slice(0,10);$('fees').value='0';$('formTitle').textContent='＋ Add Daily Trade';$('saveBtn').textContent='Save Trade';$('cancelEdit').style.display='none';checkRR()});
+window.editTrade=id=>{const t=trades.find(x=>x.id===id);if(!t)return;editingId=id;for(const [key,val] of Object.entries({date:t.date,pair:t.pair,direction:t.direction,lot:t.lot,entry:t.entry,sl:t.sl,tp:t.tp,result:t.result,pnlInput:t.pnl,fees:t.fees,notes:t.notes}))$(key).value=val;$('formTitle').textContent='Edit Trade #'+t.tradeNumber;$('saveBtn').textContent='Update Trade';$('cancelEdit').style.display='inline-block';checkRR();window.scrollTo({top:0,behavior:'smooth'})};
+window.deleteTrade=id=>{if(!confirm('Delete this trade?'))return;trades=trades.filter(t=>t.id!==id);trades.forEach((t,i)=>t.tradeNumber=i+1);persist()};
+$('cancelEdit').onclick=()=>{editingId=null;$('tradeForm').reset();$('date').value=new Date().toISOString().slice(0,10);$('fees').value='0';$('formTitle').textContent='＋ Add Daily Trade';$('saveBtn').textContent='Save Trade';$('cancelEdit').style.display='none';checkRR()};$('filter').onchange=render;
+$('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify({app:'Nilesh Workday',version:1,startingBalance:STARTING_BALANCE,exportedAt:new Date().toISOString(),trades},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='nilesh-workday-trades.json';a.click();URL.revokeObjectURL(a.href)};
+$('importBtn').onclick=()=>$('importFile').click();$('importFile').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const data=JSON.parse(await file.text());const incoming=Array.isArray(data)?data:data.trades;if(!Array.isArray(incoming))throw Error('JSON must contain a trades array.');if(!confirm(`Import ${incoming.length} trades? This replaces the current journal.`))return;trades=incoming.map((t,i)=>({...t,id:t.id||crypto.randomUUID(),tradeNumber:i+1}));persist();alert('Trades imported successfully.')}catch(err){alert('Import failed: '+err.message)}e.target.value=''};
+$('clearAllBtn').onclick=()=>{if(!confirm('Delete ALL saved trades from this browser? Export a backup first if needed.'))return;trades=[];persist()};$('clearBtn').addEventListener('click',()=>setTimeout(()=>{editingId=null;$('date').value=new Date().toISOString().slice(0,10);$('fees').value='0';$('formTitle').textContent='＋ Add Daily Trade';$('saveBtn').textContent='Save Trade';$('cancelEdit').style.display='none';checkRR()},0));
+$('date').value=new Date().toISOString().slice(0,10);$('fees').value='0';render();
+</script>
+</body>
+</html>
